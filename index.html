@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ne"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield</title>
+<script src="js/translations.js"></script><script src="js/storage.js"></script><script src="js/scam-checker.js"></script><script src="js/chatbot.js"></script><script src="js/photo.js"></script><script src="js/app.js"></script>
+<script src="assets/e8c6c8d2.js"></script><script src="assets/0615bd5d.js"></script><script src="assets/a3deb692.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="1080"></head>
+<body data-canvas-width="1440" data-canvas-height="1080" data-document-role="page" data-label="Website home">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/chatbot.css">
+<link rel="stylesheet" href="css/ios-theme.css">
+<link rel="stylesheet" href="css/popups.css">
+</helmet>
+<div class="cv" style="position:relative;width:1440px;height:1080px;overflow:hidden;background:#F3F0EA;color:#161310;font-family:Mukta,sans-serif">
+<svg aria-hidden="true" width="1440" height="1080" style="position:absolute;left:0;top:0" fill="none" stroke="#161310" stroke-opacity=".3" stroke-width="1.5"><path d="{{ arrowD }}" stroke-opacity=".9" stroke-width="3"></path><path d="M446 1020L464 1031L446 1042" stroke-opacity=".9" stroke-width="3"></path><path d="M940 500C1040 400 1100 700 1220 650"></path></svg>
+<p style="position:absolute;left:64px;top:36px;font-size:30px;font-weight:800;display:flex;align-items:center;gap:10px;margin-top:0"><img src="assets/cybersathi-icon.svg" alt="" width="46" height="46">CyberSathi</p>
+<div style="position:absolute;right:64px;top:28px;display:flex;gap:12px;z-index:5"><button class="bulb" aria-label="Light or dark" style="height:56px;width:68px;padding:0;font-size:28px;background:#FFFFFF;box-shadow:{{ glow }};filter:{{ bulbF }}" sc-camel-on-click="{{ bulb }}">💡</button><div class="langbox"><button class="langbtn" aria-expanded="{{ langOpen }}" sc-camel-on-click="{{ toggleLang }}">🌐 {{ langWord }} ▾</button><sc-if value="{{ langOpen }}"><div class="menu"><button aria-pressed="{{ isNe }}" sc-camel-on-click="{{ setNe }}">नेपाली</button><button aria-pressed="{{ isEn }}" sc-camel-on-click="{{ setEn }}">English</button><button aria-pressed="{{ isHi }}" sc-camel-on-click="{{ setHi }}">हिन्दी</button></div></sc-if></div><button class="histbtn" style="height:56px;font-size:20px;background:#161310;color:#FFFFFF" sc-camel-on-click="{{ openHist }}">{{ histLabel }}</button></div>
+<h1 style="position:absolute;left:0;top:104px;width:1440px;margin:0;text-align:center;font:400 82px/1.3 'Tiro Devanagari Hindi',serif">{{ t.k0 }}<br><i>{{ t.k1 }}</i></h1>
+<p style="position:absolute;left:0;top:332px;width:1440px;text-align:center;font-size:24px;color:#55504A">{{ t.k2 }}</p>
+<div class="c msg" sc-camel-on-click="{{ close }}" style="cursor:pointer;left:490px;top:420px;width:460px;height:250px;transform:{{ msgT }};transition:transform .8s ease">
+<p style="font-size:18px;color:#55504A">{{ t.k3 }}</p>
+<p class="m" style="animation-delay:-1s;padding:20px;background:#EDEAE4;border-radius:6px 24px 24px 24px;font-size:28px;line-height:1.55">{{ t.k4 }}</p><p class="m" style="animation-delay:-10s;padding:20px;background:#EDEAE4;border-radius:6px 24px 24px 24px;font-size:28px;line-height:1.55">{{ t.k5 }}</p><p class="m" style="animation-delay:-7s;padding:20px;background:#EDEAE4;border-radius:6px 24px 24px 24px;font-size:28px;line-height:1.55">{{ t.k6 }}</p><p class="m" style="animation-delay:-4s;padding:20px;background:#EDEAE4;border-radius:6px 24px 24px 24px;font-size:28px;line-height:1.55">{{ t.k7 }}</p>
+</div>
+<p class="stamp" style="position:absolute;left:830px;top:600px;padding:2px 34px;border:7px double #C4261D;border-radius:16px;background:#F3F0EA;color:#C4261D;font-size:60px;font-weight:800;transform:rotate(-12deg);opacity:{{ stamp }};transition:opacity .3s">{{ t.k8 }}</p>
+<button class="c" sc-camel-on-click="{{ openVoice }}" style="left:90px;top:430px;width:270px;transform:{{ voiceT }};transition:transform .8s ease;z-index:3;height:auto;text-align:left;font-weight:400;color:#161310">
+<div aria-hidden="true" style="display:flex;gap:6px;align-items:center;height:48px"><span style="width:7px;height:18px;background:#161310"></span><span style="width:7px;height:40px;background:#161310"></span><span style="width:7px;height:28px;background:#161310"></span><span style="width:7px;height:48px;background:#C4261D"></span><span style="width:7px;height:22px;background:#161310"></span></div>
+<p style="font-size:28px;font-weight:800">{{ t.k9 }}</p>
+<p style="font-size:20px;color:#55504A">{{ t.k10 }}</p>
+</button>
+<button class="c" sc-camel-on-click="{{ openWhy }}" style="left:1070px;top:420px;width:290px;transform:{{ whyT }};transition:transform .8s ease;z-index:3;height:auto;text-align:left;font-weight:400;color:#161310">
+<p style="font-size:28px;font-weight:800">{{ t.k11 }}</p>
+<p style="font-size:21px;line-height:2">{{ t.k13 }}<br>{{ t.k14 }}<br>{{ t.k15 }}</p>
+</button>
+
+<div style="position: absolute; left: 0px; top: 737px; width: 1440px; overflow: hidden"><div class="run" style="cursor:pointer" sc-camel-on-click="{{ pick }}"><span>⚠ http://esewa-reward.example</span><span>⚠ http://khalti-bonus.example/claim</span><span>⚠ http://192.0.2.5/login</span><span>⚠ http://free-data.example</span><span>⚠ http://bank-verify.example/otp</span><span>⚠ http://lottery-winner.example</span><span>⚠ http://esewa-reward.example</span><span>⚠ http://khalti-bonus.example/claim</span><span>⚠ http://192.0.2.5/login</span><span>⚠ http://free-data.example</span><span>⚠ http://bank-verify.example/otp</span><span>⚠ http://lottery-winner.example</span></div></div>
+<div style="position: absolute; left: 345px; top: 852px; width: 900px; height: 96px; box-sizing: border-box; padding: 14px; display: flex; gap: 12px; background: #161310; border-radius: 999px">
+<input aria-label="{{ t.k19 }}" placeholder="{{ t.k18 }}" value="{{ link }}" sc-camel-on-change="{{ onType }}" style="flex:1;min-width:0;border:0;border-radius:999px;padding:0 26px;font-size:22px">
+<button class="go" sc-camel-on-click="{{ detect }}" style="background:#FFC53D;color:#161310">{{ t.k20 }}</button>
+</div>
+<sc-if value="{{ showResult }}"><div class="pop res" role="status" style="position:absolute;left:420px;top:330px;width:600px;z-index:8;box-sizing:border-box;padding:28px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 24px 48px #16131044">
+<p style="font-size:36px;font-weight:800;color:{{ color }}">{{ title }}</p>
+<div style="height:14px;background:#EDEAE4;border-radius:9px;overflow:hidden"><div style="height:14px;width:{{ bar }};background:{{ color }}"></div></div>
+<p style="font-size:22px;line-height:1.7;white-space:pre-line;margin-top:14px">{{ reasons }}</p>
+<p style="font-size:17px;color:#55504A;overflow-wrap:anywhere">{{ readText }}</p>
+<p style="font-size:19px;color:#55504A;margin:10px 0 16px">{{ advice }}</p>
+<button sc-camel-on-click="{{ clear }}" style="background:#161310;color:#FFFFFF;height:56px">{{ closeLabel }}</button></div></sc-if>
+<p style="position: absolute; left: 0px; top: 948px; width: 1440px; text-align: center; font-size: 22px; color: #55504A; border-top: 1px solid #CFCAC1; padding-top: 16px">{{ t.k22 }}</p>
+<div style="position: absolute; left: 0px; top: 1001px; width: 1440px; display: flex; justify-content: center; gap: 40px">
+<button style="background:#161310;color:#FFFFFF;height:60px;width:220px" sc-camel-on-click="{{ speak }}">{{ t.k24 }}</button>
+<button sc-camel-on-click="{{ togglePhoto }}" style="background:#161310;color:#FFFFFF;height:60px;width:220px">{{ t.k23 }}</button>
+</div>
+</div>
+<sc-if value="{{ photoOpen }}"><div class="pop photo" style="position:absolute;left:644px;top:880px;width:460px;z-index:9;box-shadow:0 16px 40px #16131033;box-sizing:border-box;padding:16px;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.8);border-radius:24px;text-align:center;font-size:20px;font-weight:800"><div style="display:flex;gap:12px"><label style="flex:1;padding:14px;background:#F3F0EA;border-radius:999px;cursor:pointer">{{ fileLabel }}<input type="file" accept="image/*" sc-camel-on-change="{{ picked }}" style="position:absolute;opacity:0;width:1px;height:1px"></label><button sc-camel-on-click="{{ camera }}" style="flex:1;height:auto;padding:14px;background:#FFC53D;color:#161310;font-size:20px">{{ cameraLabel }}</button></div><button sc-camel-on-click="{{ togglePhoto }}" style="margin-top:14px;height:52px;background:#161310;color:#FFFFFF">{{ closeText }}</button></div></sc-if><sc-if value="{{ histOpen }}"><div class="pop hist" style="position:absolute;left:1076px;top:92px;width:300px;z-index:9;box-sizing:border-box;padding:14px;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px #16131033;border-radius:24px"><p style="font-size:30px;font-weight:800">{{ histLabel }}</p><div class="hlist"><sc-if value="{{ histNone }}"><p class="hnone">{{ histEmpty }}</p></sc-if><sc-for list="{{ histItems }}" as="h"><div class="hrow"><div class="htop"><b style="color:{{ h.color }}">{{ h.score }}</b><span class="htime">{{ h.time }}</span></div><div class="hurl">{{ h.text }}</div></div></sc-for></div><div style="display:flex;gap:12px;margin-top:16px"><button sc-camel-on-click="{{ openHist }}" style="background:#161310;color:#FFFFFF;height:52px">{{ closeText }}</button><button sc-camel-on-click="{{ wipe }}" style="height:52px">{{ wipeText }}</button></div></div></sc-if><sc-if value="{{ voiceOpen }}"><div class="pop" role="status" style="position:absolute;left:420px;top:250px;width:600px;z-index:9;box-sizing:border-box;padding:28px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1.5px solid rgba(255,255,255,.85);border-radius:32px;box-shadow:inset 0 1px 0 #ffffffcc,0 24px 60px #16131055,0 0 0 3000px #16131040;text-align:center;font-size:26px;font-weight:800"><sc-if value="{{ listening }}"><div class="{{ talkClass }}" aria-hidden="true"><div class="siri"><i></i><i></i><i></i></div><div class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div></sc-if><p>{{ voiceText }}</p><p style="font-size:22px;font-weight:400;max-height:100px;overflow:auto">{{ heard }}</p><button sc-camel-on-click="{{ stopVoice }}" style="margin-top:16px;background:#161310;color:#FFFFFF;height:52px">{{ voiceBtn }}</button></div></sc-if>
+<div class="fabwrap"><span class="fablabel" aria-hidden="true">Chatbot</span><button class="fab" aria-label="{{ chatLabel }}" sc-camel-on-click="{{ toggleChat }}">{{ fabIcon }}</button></div>
+<sc-if value="{{ chatOpen }}">
+<div class="chat pop" role="dialog" aria-label="{{ chatLabel }}">
+<header><div class="ava" aria-hidden="true">🤖</div><div class="who"><b>CyberSathi Chatbot</b><span>{{ chatLabel }}</span></div><button aria-label="{{ closeText }}" sc-camel-on-click="{{ toggleChat }}">✕</button></header>
+<sc-if value="{{ needKey }}">
+<div class="keybox">
+<p>{{ keyIntro }}</p>
+<input value="{{ keyDraft }}" sc-camel-on-change="{{ onKeyType }}" placeholder="{{ keyPlaceholder }}" type="password">
+<a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">{{ keyLink }}</a>
+<button sc-camel-on-click="{{ saveKey }}">{{ keySave }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ hasKey }}">
+<div class="body" id="chatBody">
+<sc-if value="{{ chatEmpty }}"><div class="bub bot">{{ chatHello }}</div><div class="chips"><sc-for list="{{ chatChips }}" as="c"><button type="button" sc-camel-on-click="{{ c.ask }}">{{ c.text }}</button></sc-for></div></sc-if>
+<sc-for list="{{ chatMsgs }}" as="m"><div class="bub {{ m.who }}">{{ m.text }}</div></sc-for>
+<sc-if value="{{ chatWaiting }}"><div class="dots"><b></b><b></b><b></b></div></sc-if>
+</div>
+<form sc-camel-on-submit="{{ sendChat }}">
+<input value="{{ chatDraft }}" sc-camel-on-change="{{ onChatType }}" placeholder="{{ chatPlaceholder }}" aria-label="{{ chatPlaceholder }}">
+<button aria-label="{{ chatSend }}" type="submit">↑</button>
+</form>
+</sc-if>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1080}}">
+class Component extends window.CyberSathi.createApp(DCLogic) {}
+</script>
+
+
+</body></html>

@@ -1,0 +1,9 @@
+.pop:not(.chat),.pop:not(.chat) *{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','Kohinoor Devanagari',Inter,system-ui,sans-serif!important}
+.pop.hist{width:340px!important;left:1036px!important;background:#FFFFFFf5!important;border:0!important;color:#000}
+.pop.hist>p{font-family:Mukta,sans-serif!important}
+.pop:not(.chat) button{background:#007AFF!important;color:#fff!important;border-radius:14px!important;font-weight:600!important}
+.pop.hist button{font-size:16px!important;padding:0 16px}
+.pop.hist button+button{background:#FF3B301a!important;color:#FF3B30!important}
+body.dark .pop.hist{background:#1c1c1ef5!important;color:#fff}
+body.dark .pop.hist button{color:#fff!important}body.dark .pop.hist button+button{color:#FF453A!important}
+@media (max-width:1023px){.pop.hist{left:auto!important;right:12px;max-width:calc(100vw - 24px)}}
