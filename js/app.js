@@ -83,29 +83,16 @@ voiceOpen: !!st.voice,
 listening: st.voice === 'on',
 talkClass: st.talking ? 'talking' : '',
 closeText: L('बन्द गर्नुहोस्', 'Close'),
-voiceText: st.voice === 'fail' && st.why ? ({ 'not-allowed': 'Microphone is blocked. Allow it and try again.', network: 'Voice needs an internet connection.', 'language-not-supported': 'This language is not supported for voice. Try English.', 'no-speech': 'No speech was heard. Try again.' }[st.why] || 'Mic error: ' + st.why) : st.voice === 'fail' ? (L('माइक चलेन। कृपया टाइप गर्नुहोस्।', 'The mic did not work. Please type instead.')) : (L('सुन्दैछौँ… बोल्नुहोस्।', 'Listening… speak now.')),
+voiceText: st.voice === 'fail' && st.why ? ({ 'not-allowed': 'Microphone is blocked. Allow it and try again.', network: 'Voice could not reach the server. Try again.', 'language-not-supported': 'This language is not supported for voice. Try English.', 'no-speech': 'No speech was heard. Try again.', busy: 'Too many tries. Wait a minute.' }[st.why] || 'Mic error: ' + st.why) : st.voice === 'fail' ? (L('माइक चलेन। कृपया टाइप गर्नुहोस्।', 'The mic did not work. Please type instead.')) : st.voice === 'busy' ? L('लेख्दैछौँ…', 'Writing your words…') : (L('बोल्नुहोस्, अनि बटन थिच्नुहोस्। आवाज पाठ बनाउन Google मा पठाइन्छ।', 'Speak, then press the button. Your voice is sent to Google to turn it into text.')),
 speak: () => {
-const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!R) { this.setState({ voice: 'fail' }); return; }
-const r = this.rec = new R(); r.lang = L('ne-NP', 'en-US');
-r.onspeechstart = () => this.setState({ talking: true });
-r.onspeechend = () => this.setState({ talking: false });
-r.continuous = true; r.interimResults = true;
-let said = '';
-const finish = (why) => {
-if (this.rec !== r || this.state.voice !== 'on') return;
-if (!said) { this.setState({ voice: 'fail', why: why || 'no-speech' }); return; }
-this.setState({ voice: '', talking: false, link: said, result: this.keep(said, this.analyze(said)), error: false });
-};
-r.onresult = (e) => {
-let parts = [];
-for (const res of e.results) { const s = res[0].transcript.trim(); if (parts.length && s.startsWith(parts[parts.length - 1])) parts.pop(); parts.push(s); }
-said = parts.join(' ').trim();
-this.setState({ link: said, result: null });
-};
-r.onerror = (e) => finish(e.error);
-r.onend = () => finish();
-this.setState({ voice: 'on', why: '', talking: false, link: '', result: null }); try { r.start(); } catch (x) { this.setState({ voice: 'fail' }); }
+if (this.rec) this.rec.abort();
+const live = () => this.rec === r && !!this.state.voice;
+const r = this.rec = window.recordVoice(lang, {
+working: () => { if (live()) this.setState({ voice: 'busy', talking: false }); },
+text: (said) => { if (live()) this.setState({ voice: '', link: said, result: this.keep(said, this.analyze(said)), error: false }); },
+fail: (why) => { if (live()) this.setState({ voice: 'fail', why: why, talking: false }); }
+});
+this.setState({ voice: 'on', why: '', talking: true, link: '', result: null });
 },
 stopVoice: () => { if (st.voice === 'on' && this.rec) { this.rec.stop(); return; } this.setState({ voice: '' }); if (this.rec) this.rec.abort(); },
 heard: st.voice === 'on' ? link : '',
